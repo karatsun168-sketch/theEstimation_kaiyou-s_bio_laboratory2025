@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究室合格ライン判定システム</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-university"></i> 研究室合格ライン判定システム</h1>
+            <p class="subtitle">各巡ごとの合格可能性を判定します</p>
+        </header>
+
+        <div class="input-section card">
+            <h2><i class="fas fa-edit"></i> 入力情報</h2>
+            
+            <div class="gpa-input">
+                <label for="gpa">
+                    <i class="fas fa-chart-line"></i> あなたのGPAを入力してください:
+                </label>
+                <div class="gpa-input-container">
+                    <input type="number" id="gpa" min="0" max="4.0" step="0.01" placeholder="例: 3.25" value="3.0">
+                </div>
+                <small>※0.0〜4.0の範囲で入力してください</small>
+            </div>
+
+            <div class="lab-selection">
+                <h3><i class="fas fa-list-ol"></i> 志望研究室を選択してください</h3>
+                
+                <div class="select-group">
+                    <div class="select-header">
+                        <label for="first-choice">
+                            <span class="priority-badge priority-1">第1志望</span>
+                        </label>
+                        <span class="required">必須</span>
+                    </div>
+                    <select id="first-choice" class="priority-select priority-1-select">
+                        <option value="">選択してください</option>
+                        <option value="lab1">水族生理学研究室(品川)</option>
+                        <option value="lab2">水族生理学研究室(館山)</option>
+                        <option value="lab3">水族生理学研究室（大泉）</option>
+                        <option value="lab4">水族病理学研究室</option>
+                        <option value="lab5">水族栄養学研究室</option>
+                        <option value="lab6">水族養殖学研究室</option>
+                        <option value="lab7">応用藻類学研究室</option>
+                        <option value="lab8">集団生物学研究室</option>
+                        <option value="lab9">増殖生態学研究室</option>
+                        <option value="lab10">資源解析学研究室</option>
+                        <option value="lab11">魚群制御学研究室</option>
+                        <option value="lab12">生産システム学研究室</option>
+                        <option value="lab13">ゲノム科学研究室</option>
+                        <option value="lab14">先端魚類防疫学研究室</option>
+                        <option value="lab15">応用微生物学研究室</option>
+                    </select>
+                </div>
+                
+                <div class="select-group">
+                    <div class="select-header">
+                        <label for="second-choice">
+                            <span class="priority-badge priority-2">第2志望</span>
+                        </label>
+                        <span class="optional">任意</span>
+                    </div>
+                    <select id="second-choice" class="priority-select priority-2-select">
+                        <option value="">選択してください</option>
+                        <option value="lab1">水族生理学研究室(品川)</option>
+                        <option value="lab2">水族生理学研究室(館山)</option>
+                        <option value="lab3">水族生理学研究室（大泉）</option>
+                        <option value="lab4">水族病理学研究室</option>
+                        <option value="lab5">水族栄養学研究室</option>
+                        <option value="lab6">水族養殖学研究室</option>
+                        <option value="lab7">応用藻類学研究室</option>
+                        <option value="lab8">集団生物学研究室</option>
+                        <option value="lab9">増殖生態学研究室</option>
+                        <option value="lab10">資源解析学研究室</option>
+                        <option value="lab11">魚群制御学研究室</option>
+                        <option value="lab12">生産システム学研究室</option>
+                        <option value="lab13">ゲノム科学研究室</option>
+                        <option value="lab14">先端魚類防疫学研究室</option>
+                        <option value="lab15">応用微生物学研究室</option>
+                    </select>
+                </div>
+                
+                <div class="select-group">
+                    <div class="select-header">
+                        <label for="third-choice">
+                            <span class="priority-badge priority-3">第3志望</span>
+                        </label>
+                        <span class="optional">任意</span>
+                    </div>
+                    <select id="third-choice" class="priority-select priority-3-select">
+                        <option value="">選択してください</option>
+                        <option value="lab1">水族生理学研究室(品川)</option>
+                        <option value="lab2">水族生理学研究室(館山)</option>
+                        <option value="lab3">水族生理学研究室（大泉）</option>
+                        <option value="lab4">水族病理学研究室</option>
+                        <option value="lab5">水族栄養学研究室</option>
+                        <option value="lab6">水族養殖学研究室</option>
+                        <option value="lab7">応用藻類学研究室</option>
+                        <option value="lab8">集団生物学研究室</option>
+                        <option value="lab9">増殖生態学研究室</option>
+                        <option value="lab10">資源解析学研究室</option>
+                        <option value="lab11">魚群制御学研究室</option>
+                        <option value="lab12">生産システム学研究室</option>
+                        <option value="lab13">ゲノム科学研究室</option>
+                        <option value="lab14">先端魚類防疫学研究室</option>
+                        <option value="lab15">応用微生物学研究室</option>
+                    </select>
+                </div>
+                
+                <div class="selection-info">
+                    <p><i class="fas fa-info-circle"></i> 選択済み: <span id="selected-count">0</span>/3研究室</p>
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button id="check-btn" class="btn-primary">
+                    <i class="fas fa-calculator"></i> 判定する
+                </button>
+                <button id="reset-btn" class="btn-secondary">
+                    <i class="fas fa-redo"></i> リセット
+                </button>
+            </div>
+        </div>
+
+        <div class="result-section card">
+            <div class="result-header">
+                <h2><i class="fas fa-chart-bar"></i> 判定結果</h2>
+                <div class="result-summary" id="result-summary">
+                    判定結果がここに表示されます
+                </div>
+            </div>
+            
+            <div id="result" class="result-container">
+                <div class="no-result">
+                    <i class="fas fa-clipboard-list"></i>
+                    <p>GPAと志望研究室を入力して「判定する」ボタンを押してください</p>
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3><i class="fas fa-lightbulb"></i> 各巡の結果について</h3>
+                <ul>
+                    <li><strong>第1巡</strong>: 最初の志望順位による判定</li>
+                    <li><strong>第2巡</strong>: 第1志望不合格時の判定</li>
+                    <li><strong>第3巡</strong>: 第1・第2志望不合格時の判定</li>
+                </ul>
+                
+                <h3><i class="fas fa-chart-line"></i> ラインの説明</h3>
+                <div class="line-explanation">
+                    <div class="line-item a-line">
+                        <span class="line-name">Aライン</span>
+                        <span class="line-desc">ほぼ確実に合格</span>
+                    </div>
+                    <div class="line-item b-line">
+                        <span class="line-name">Bライン</span>
+                        <span class="line-desc">合格圏内（予想ボーダーライン）</span>
+                    </div>
+                    <div class="line-item c-line">
+                        <span class="line-name">Cライン</span>
+                        <span class="line-desc">挑戦圏内</span>
+                    </div>
+                    <div class="line-item d-line">
+                        <span class="line-name">Dライン</span>
+                        <span class="line-desc">合格可能性低め</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>研究室合格ライン判定システム &copy; 2023</p>
+            <p class="version">Version 1.0.0 - 統合データ版</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
